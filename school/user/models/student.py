@@ -1,6 +1,8 @@
 from django.db import models
+from school.models import Base
 
-class Student(models.Model):
+
+class Student(Base):
 
     # Personal information
     first_name = models.CharField(max_length=100)
@@ -12,8 +14,7 @@ class Student(models.Model):
     course = models.CharField(max_length=100)
     semester = models.IntegerField()
 
-    # Record creation date
-    created_at = models.DateTimeField(auto_now_add=True)
-
     def __str__(self):
         return self.first_name
+
+
